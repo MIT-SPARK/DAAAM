@@ -88,6 +88,11 @@ def camera_to_camera_info(camera):
         fx = fy = params[0]
         cx = params[1]
         cy = params[2]
+        # Only the perspective models use the radial-tangential polynomial.
+        if model in (2, 3):
+            D[0] = params[3]  # k1
+        if model == 3:
+            D[1] = params[4]  # k2
 
     elif model == 4:  # OPENCV
         # params: fx, fy, cx, cy, k1, k2, p1, p2
